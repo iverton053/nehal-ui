@@ -1,0 +1,394 @@
+/* Accessibility Improvements */
+
+/* Better color contrast for readability */
+:root {
+  /* Improved color palette for better accessibility */
+  --text-primary: #ffffff;
+  --text-secondary: #e5e7eb;
+  --text-muted: #d1d5db;
+  --text-disabled: #9ca3af;
+  
+  /* Improved purple shades with better contrast */
+  --purple-light: #c084fc;
+  --purple-medium: #a855f7;
+  --purple-accent: #8b5cf6;
+  --purple-dark: #7c3aed;
+  
+  /* Status colors with better contrast */
+  --success: #10b981;
+  --warning: #f59e0b;
+  --error: #ef4444;
+  --info: #3b82f6;
+  
+  /* Focus colors */
+  --focus-ring: #8b5cf6;
+  --focus-ring-offset: #1f2937;
+}
+
+/* Focus indicators for keyboard navigation */
+*:focus {
+  outline: none;
+}
+
+button:focus,
+input:focus,
+select:focus,
+textarea:focus,
+a:focus,
+[tabindex]:focus {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
+}
+
+/* Focus for custom components */
+.glass-effect:focus,
+.card:focus,
+[role="button"]:focus {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  :root {
+    --text-secondary: #ffffff;
+    --text-muted: #ffffff;
+    --purple-accent: #ffffff;
+  }
+  
+  .text-gray-400 {
+    color: #ffffff !important;
+  }
+  
+  .text-purple-400 {
+    color: #ffffff !important;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Better color combinations for text readability */
+.text-accessible-primary {
+  color: var(--text-primary);
+}
+
+.text-accessible-secondary {
+  color: var(--text-secondary);
+}
+
+.text-accessible-muted {
+  color: var(--text-muted);
+}
+
+.text-accessible-purple {
+  color: var(--purple-light);
+}
+
+/* Skip link for screen readers */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 6px;
+  background: var(--purple-dark);
+  color: white;
+  padding: 8px;
+  text-decoration: none;
+  z-index: 9999;
+}
+
+.skip-link:focus {
+  top: 6px;
+}
+
+/* Screen reader only text */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Tooltip positioning fixes */
+.tooltip {
+  position: absolute;
+  z-index: 9999;
+  max-width: 200px;
+  word-wrap: break-word;
+  pointer-events: none;
+}
+
+.tooltip-top {
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-bottom: 8px;
+}
+
+.tooltip-bottom {
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-top: 8px;
+}
+
+.tooltip-left {
+  right: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  margin-right: 8px;
+}
+
+.tooltip-right {
+  left: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  margin-left: 8px;
+}
+
+/* Auto-adjust tooltip position to stay in viewport */
+.tooltip-auto {
+  position: fixed;
+  z-index: 9999;
+  max-width: 200px;
+  word-wrap: break-word;
+  pointer-events: none;
+}
+
+/* =============================================================================
+   IMPROVED COLOR CONTRAST - WCAG AA Compliant
+   ============================================================================= */
+
+/* Replace gray-400 (contrast ratio ~4.5:1) with better alternatives */
+.text-gray-400 {
+  color: #9ca3af; /* Acceptable for large text */
+}
+
+/* Higher contrast alternative for small text */
+.text-contrast-high {
+  color: #d1d5db; /* gray-300 - better contrast ratio ~7:1 */
+}
+
+/* Very high contrast for critical information */
+.text-contrast-max {
+  color: #e5e7eb; /* gray-200 - contrast ratio ~10:1 */
+}
+
+/* Improved purple text on dark backgrounds */
+.text-purple-accessible {
+  color: #c4b5fd; /* purple-300 - better contrast on dark */
+}
+
+/* Error message styling with improved visibility */
+.error-message-accessible {
+  color: #fca5a5; /* red-300 - contrast ratio ~5.6:1 on dark */
+  background-color: rgba(239, 68, 68, 0.15);
+  border-left: 3px solid #ef4444;
+  padding: 0.75rem 1rem;
+  border-radius: 0.375rem;
+}
+
+/* Success message styling with improved visibility */
+.success-message-accessible {
+  color: #86efac; /* green-300 - contrast ratio ~9.6:1 on dark */
+  background-color: rgba(34, 197, 94, 0.15);
+  border-left: 3px solid #22c55e;
+  padding: 0.75rem 1rem;
+  border-radius: 0.375rem;
+}
+
+/* Warning message styling with improved visibility */
+.warning-message-accessible {
+  color: #fde047; /* yellow-300 - contrast ratio ~12.8:1 on dark */
+  background-color: rgba(234, 179, 8, 0.15);
+  border-left: 3px solid #eab308;
+  padding: 0.75rem 1rem;
+  border-radius: 0.375rem;
+}
+
+/* Info message styling with improved visibility */
+.info-message-accessible {
+  color: #93c5fd; /* blue-300 - contrast ratio ~6.7:1 on dark */
+  background-color: rgba(59, 130, 246, 0.15);
+  border-left: 3px solid #3b82f6;
+  padding: 0.75rem 1rem;
+  border-radius: 0.375rem;
+}
+
+/* =============================================================================
+   MODAL FOCUS TRAP STYLES
+   ============================================================================= */
+
+/* Modal overlay with proper backdrop */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  z-index: 50;
+}
+
+/* Focus trap container */
+.focus-trap-container {
+  position: relative;
+  outline: none;
+}
+
+.focus-trap-container:focus {
+  outline: none;
+}
+
+/* Sentinel elements for focus trap - invisible but focusable */
+.focus-sentinel {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Modal content styling for accessibility */
+.modal-content-accessible {
+  position: relative;
+  background: #1f2937; /* gray-800 */
+  border: 1px solid #374151; /* gray-700 */
+  border-radius: 1rem;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modal-content-accessible:focus {
+  outline: none;
+}
+
+/* Close button for modals - high visibility */
+.modal-close-btn {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  padding: 0.5rem;
+  color: #9ca3af;
+  background: transparent;
+  border: none;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.modal-close-btn:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.modal-close-btn:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* =============================================================================
+   LOADING STATES
+   ============================================================================= */
+
+/* Loading spinner with accessible animation */
+.loading-spinner-accessible {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.loading-spinner-accessible svg {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Loading overlay for sections */
+.loading-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(17, 24, 39, 0.8);
+  backdrop-filter: blur(2px);
+  z-index: 10;
+}
+
+/* Skeleton loading with better visibility */
+.skeleton-accessible {
+  background: linear-gradient(
+    90deg,
+    rgba(75, 85, 99, 0.3) 0%,
+    rgba(75, 85, 99, 0.5) 50%,
+    rgba(75, 85, 99, 0.3) 100%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.5s ease-in-out infinite;
+  border-radius: 0.375rem;
+}
+
+@keyframes skeleton-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* =============================================================================
+   BUTTON ACCESSIBILITY
+   ============================================================================= */
+
+/* Disabled button states with proper visual feedback */
+button:disabled,
+.btn-disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Interactive button with clear focus states */
+.btn-interactive {
+  transition: all 0.2s ease;
+}
+
+.btn-interactive:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.btn-interactive:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn-interactive:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.2);
+}
